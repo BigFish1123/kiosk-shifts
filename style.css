@@ -9,6 +9,7 @@
     --maybe:#FCD34D;--maybeBg:#392C0C}
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;line-height:1.45}
 button{font-family:inherit}

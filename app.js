@@ -1,7 +1,7 @@
 /* Kiosk shifts: real-phone test page. No names, no real schedules, no server. */
 (function () {
   'use strict';
-  var VERSION = '2026-12-14.1';
+  var VERSION = '2026-12-14.2';
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent || '';
   var DIR = location.pathname.replace(/[^/]*$/, '') || '/';
@@ -103,7 +103,9 @@
     $('idValue').textContent = id ? id.id : 'אין עדיין';
     $('idBorn').textContent = id ? ('נוצרה ב' + (CTX_SHORT[id.ctx] || id.ctx) + ', ' + id.born) : '';
     var html = '';
-    if (!foundAtLoad.cookie && !foundAtLoad.ls && !cookieId) {
+    if (!foundAtLoad.cookie && !foundAtLoad.ls && cookieId) {
+      html += li('ok', 'הזהות נוצרה ונשמרה כאן (עוגייה + אחסון מקומי). עכשיו פותחים את הדף במקום הבא.');
+    } else if (!foundAtLoad.cookie && !foundAtLoad.ls) {
       html += li('maybe', 'בפתיחה של הדף לא נמצאה זהות בטלפון. אם זו הפתיחה הראשונה, זה תקין.');
     } else {
       html += li(foundAtLoad.cookie ? 'ok' : 'no', 'עוגייה (cookie): ' + (foundAtLoad.cookie ? 'נמצאה בפתיחה' : 'לא נמצאה בפתיחה'));
@@ -221,12 +223,12 @@
     for (var r = 0; r < shifts.length; r++) {
       var s = shifts[r], y = y0 + r * (rowH + 16);
       g.textAlign = 'right'; g.fillStyle = s.c; g.font = '800 42px ' + F; g.fillText(s.n, W - 64, y + 96);
-      g.fillStyle = '#5C5A55'; g.font = '500 32px ' + F; g.fillText(s.h, W - 64, y + 142);
+      g.fillStyle = '#5C5A55'; g.font = '500 32px ' + F; ltr(g, s.h, W - 64, y + 142);
       for (d = 0; d < 7; d++) {
         var bx = W - 64 - labelW - cw * (d + 1) + 6, bw = cw - 12;
         g.fillStyle = s.b; roundRect(g, bx, y, bw, rowH, 18); g.fill();
         g.fillStyle = s.c; g.textAlign = 'center'; g.font = '700 34px ' + F;
-        var a = ((d * 3 + r * 2) % 6) + 1, b2 = ((d * 5 + r * 3 + 2) % 6) + 1;
+        var a = ((d * 3 + r * 2) % 6) + 1, b2 = ((a - 1 + 1 + ((d + r) % 5)) % 6) + 1;
         g.fillText('עובד ' + a, bx + bw / 2, y + 100);
         if ((d + r) % 3 !== 1) g.fillText('עובד ' + b2, bx + bw / 2, y + 160);
       }
@@ -237,11 +239,19 @@
     g.fillStyle = '#1A1A18'; g.textAlign = 'right'; g.font = '700 38px ' + F;
     g.fillText('הסידור לשבוע הבא מוכן · הודעת בדיקה', W - 100, cy + 62);
     g.fillStyle = '#5C5A55'; g.font = '500 32px ' + F;
-    g.fillText('נוצר ' + shotTime + ' · אין כאן שמות אמיתיים', W - 100, cy + 114);
+    g.fillText('נוצר \u200E' + shotTime + '\u200F · אין כאן שמות אמיתיים', W - 100, cy + 114);
     cv.toBlob(function (bl) {
       shotBlob = bl;
       try { shotFile = new File([bl], 'sidur-test.png', { type: 'image/png' }); } catch (e) { shotFile = null; }
     }, 'image/png');
+  }
+  // Hours and times are numbers: draw them left to right so 06–14 doesn't flip.
+  function ltr(g, text, xRight, y) {
+    var saved = g.textAlign;
+    try { g.direction = 'ltr'; } catch (e) {}
+    g.textAlign = 'right'; g.fillText(text, xRight, y);
+    try { g.direction = 'rtl'; } catch (e) {}
+    g.textAlign = saved;
   }
   function roundRect(g, x, y, w, h, r) {
     g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
