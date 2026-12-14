@@ -1,7 +1,7 @@
 /* Kiosk shifts: real-phone test page. No names, no real schedules, no server. */
 (function () {
   'use strict';
-  var VERSION = '2026-12-14.2';
+  var VERSION = '2026-12-14.3';
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent || '';
   var DIR = location.pathname.replace(/[^/]*$/, '') || '/';
