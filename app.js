@@ -1,7 +1,7 @@
 /* Kiosk shifts: real-phone test page. No names, no real schedules, no server. */
 (function () {
   'use strict';
-  var VERSION = '2026-12-17.1';
+  var VERSION = '2026-12-17.2';
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent || '';
   var DIR = location.pathname.replace(/[^/]*$/, '') || '/';
@@ -210,7 +210,7 @@
       n: { n: 'לילה', L: 'ל', s: '22:00', e: '06:00', c: '#2C3290', b: '#CDD4F7' }
     };
     // 6 placeholder workers x 7 days. '-' = day off. No real names, no real schedule.
-    var plan = ['mm-vvnd', 'vnnd-mm', 'n-mmvv-', 'dvv-nnm', '-dmmd-v', 'mn-dvvn'];
+    var plan = ['mm-vvdn', 'vnn-dmm', 'n-mmvv-', 'mvv-nn-', '-dmmd-v', 'mn-dvvn'];
     shotTime = stamp();
     try { g.direction = 'rtl'; } catch (e) {}
     g.textBaseline = 'alphabetic';

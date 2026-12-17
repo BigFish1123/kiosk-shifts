@@ -1,6 +1,6 @@
 /* Kiosk shifts test: service worker. Network first, cache as backup, plus notification clicks. */
-var CACHE = 'kshift-test-2026-12-17.1';
-var SHELL = ['./', 'index.html', 'style.css?v=4', 'app.js?v=4', 'manifest.webmanifest?v=4', 'icons/icon-192.png?v=4', 'icons/icon-512.png?v=4', 'icons/apple-touch-icon.png?v=4'];
+var CACHE = 'kshift-test-2026-12-17.2';
+var SHELL = ['./', 'index.html', 'style.css?v=4', 'app.js?v=5', 'manifest.webmanifest?v=4', 'icons/icon-192.png?v=4', 'icons/icon-512.png?v=4', 'icons/apple-touch-icon.png?v=4'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
