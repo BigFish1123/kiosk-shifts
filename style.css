@@ -13,7 +13,7 @@
 :root{
   --bg:#ECEEF1;--card:#FFFFFF;--ink:#14171C;--muted:#525965;--line:#E2E5EA;--grid:#D7DBE1;--chip:#E9ECF0;--today:#F1F3F6;
   --accent:#14171C;--accentInk:#FFFFFF;--edge:#7C8492;
-  --warn:#B42318;--warnBg:#FDECEA;--amber:#8A4B00;--amberBg:#FCEFC7;--amberLine:#E3A008;
+  --warn:#B42318;--warnBg:#FDECEA;--amber:#8A4B00;--amberBg:#FCEFC7;--amberLine:#A86400;
   --wa:#0F7A3F;--waInk:#FFFFFF;
   --font:'IBM Plex Sans Hebrew',system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --digits:'IBM Plex Sans Condensed','IBM Plex Sans Hebrew',system-ui,sans-serif;
@@ -22,7 +22,7 @@
 @media (prefers-color-scheme: dark){
   :root{--bg:#0E1013;--card:#191C21;--ink:#ECEEF2;--muted:#A6ACB7;--line:#2B3037;--grid:#353B44;--chip:#272B32;--today:#20242A;
     --accent:#F1F3F6;--accentInk:#0E1013;--edge:#7B8390;
-    --warn:#F97066;--warnBg:#3A1716;--amber:#F5C04A;--amberBg:#3A2C0E;--amberLine:#B7791F}
+    --warn:#F97066;--warnBg:#3A1716;--amber:#F5C04A;--amberBg:#3A2C0E;--amberLine:#D99A2B}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}

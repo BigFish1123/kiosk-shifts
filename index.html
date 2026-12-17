@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
 <link rel="preload" href="fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main class="wrap">
@@ -32,8 +32,8 @@
   </header>
 
   <!-- 1. Where am I -->
-  <section class="card" id="where">
-    <h2><span class="num">1</span> איפה הדף פתוח עכשיו</h2>
+  <section class="card" id="where" aria-labelledby="h-where">
+    <h2 id="h-where"><span class="num" aria-hidden="true">1</span> איפה הדף פתוח עכשיו</h2>
     <div class="ctx-badge" id="ctxBadge">בודק…</div>
     <p class="muted" id="ctxHow"></p>
     <div class="pick" id="ctxPick" hidden>
@@ -46,8 +46,8 @@
   </section>
 
   <!-- 2. Entry / identity -->
-  <section class="card" id="entry">
-    <h2><span class="num">2</span> כניסה וזהות</h2>
+  <section class="card" id="entry" aria-labelledby="h-entry">
+    <h2 id="h-entry"><span class="num" aria-hidden="true">2</span> כניסה וזהות</h2>
     <div class="id-box" id="idBox">
       <span class="muted">זהות הבדיקה בטלפון הזה</span>
       <strong class="id" id="idValue">אין עדיין</strong>
@@ -64,8 +64,8 @@
   </section>
 
   <!-- 3. Home screen -->
-  <section class="card" id="install">
-    <h2><span class="num">3</span> הוספה למסך הבית</h2>
+  <section class="card" id="install" aria-labelledby="h-install">
+    <h2 id="h-install"><span class="num" aria-hidden="true">3</span> הוספה למסך הבית</h2>
     <div id="installSteps"></div>
     <button type="button" class="btn primary" id="installBtn" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"></path></svg>
@@ -73,8 +73,8 @@
   </section>
 
   <!-- 4. Share -->
-  <section class="card" id="share">
-    <h2><span class="num">4</span> שיתוף לוואטסאפ</h2>
+  <section class="card" id="share" aria-labelledby="h-share">
+    <h2 id="h-share"><span class="num" aria-hidden="true">4</span> שיתוף לוואטסאפ</h2>
     <p class="muted">זו תמונת סידור לדוגמה, באותו מבנה כמו באפליקציה: שמות בצד, ימים למעלה. שולחים אותה לעצמכם או לקבוצת בדיקה, לא לקבוצה של הצוות.</p>
     <canvas id="shot" width="1080" height="1350" aria-label="תמונת סידור לדוגמה: שישה עובדים בלי שמות, שבעה ימים, משמרת אחת לכל היותר ביום" role="img"></canvas>
     <div class="stack">
@@ -111,8 +111,8 @@
   </section>
 
   <!-- 5. Notifications -->
-  <section class="card" id="notify">
-    <h2><span class="num">5</span> התראות</h2>
+  <section class="card" id="notify" aria-labelledby="h-notify">
+    <h2 id="h-notify"><span class="num" aria-hidden="true">5</span> התראות</h2>
     <ul class="checks" id="notifChecks"></ul>
     <p class="note" id="notifHint"></p>
     <div class="stack">
@@ -134,8 +134,8 @@
   </section>
 
   <!-- 6. Results -->
-  <section class="card results" id="results">
-    <h2><span class="num">6</span> תוצאות</h2>
+  <section class="card results" id="results" aria-labelledby="h-results">
+    <h2 id="h-results"><span class="num" aria-hidden="true">6</span> תוצאות</h2>
     <p class="muted">את החלק הזה מצלמים בסוף, בכל מקום שבו הדף נפתח.</p>
     <table class="res" id="resTable"><tbody></tbody></table>
     <button type="button" class="btn" id="copyRes">
@@ -158,6 +158,6 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

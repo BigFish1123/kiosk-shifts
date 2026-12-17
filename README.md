@@ -6,7 +6,7 @@ No names, no real schedule, no database, no server. Everything stays on the phon
 
 Live page: https://bigfish1123.github.io/kiosk-shifts/
 
-The page has the same look as the prototype (Dec 18 design pass): IBM Plex Sans Hebrew with narrow IBM Plex Sans Condensed digits, black for the main buttons, the pinker evening colour, 6px corners, light/dark following the phone. The fonts are served from this site (fonts/, SIL Open Font License), not from Google, so they load on any phone and stay cached in the home-screen app; section 6 shows a "גופן האפליקציה" line that says whether they loaded. If an older "סידור" icon is already on a home screen, delete it and add the page again, so the name, icon and identity test start fresh.
+The page has the same look as the prototype (Dec 18 design pass): IBM Plex Sans Hebrew with narrow IBM Plex Sans Condensed digits, black for the main buttons, the pinker evening colour, 6px corners, light/dark following the phone, plus the accessibility fixes that fit a test page (named sections for screen readers, the deeper amber frame on notes, larger shift letters in the sample picture). The fonts are served from this site (fonts/, SIL Open Font License), not from Google, so they load on any phone and stay cached in the home-screen app; section 6 shows a "גופן האפליקציה" line that says whether they loaded. If an older "סידור" icon is already on a home screen, delete it and add the page again, so the name, icon and identity test start fresh.
 
 ## Test checklist (about 15 minutes per phone)
 

@@ -1,7 +1,7 @@
 /* Kiosk shifts: real-phone test page. No names, no real schedules, no server. */
 (function () {
   'use strict';
-  var VERSION = '2026-12-18.1';
+  var VERSION = '2026-12-18.2';
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent || '';
   var DIR = location.pathname.replace(/[^/]*$/, '') || '/';
@@ -246,7 +246,7 @@
         var bx = colX(d) + 7, bw = cw - 14, by = y + 10, bh = rowH - 20;
         g.fillStyle = t.b; roundRect(g, bx, by, bw, bh, 10); g.fill();
         g.fillStyle = t.c; g.textAlign = 'center';
-        g.font = '700 34px ' + F; g.fillText(t.L, bx + bw / 2, by + 40);
+        g.font = '700 38px ' + F; g.fillText(t.L, bx + bw / 2, by + 42);
         g.font = '600 38px ' + FD; ltrCenter(g, t.s, bx + bw / 2, by + 82); ltrCenter(g, t.e, bx + bw / 2, by + 120);
       }
     }
