@@ -3,40 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>סידור עבודה · בדיקת טלפון</title>
+<title>משמרות · בדיקת טלפון</title>
 <meta name="description" content="דף בדיקה לטלפון: כניסה, מסך הבית, שיתוף והתראות">
-<meta name="theme-color" content="#F5F4F0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1F0EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="סידור">
+<meta name="apple-mobile-web-app-title" content="משמרות">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:title" content="סידור עבודה · בדיקת טלפון">
+<meta property="og:title" content="משמרות · בדיקת טלפון">
 <meta property="og:description" content="דף בדיקה. לוחצים, עוברים על הבדיקות ושולחים צילום מסך של התוצאות.">
 <meta property="og:image" content="icons/icon-512.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="icon" href="icons/icon-192.png?v=4" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main class="wrap">
 
   <header class="top">
-    <span class="kicker">קיוסק · סידור עבודה</span>
+    <span class="kicker"><svg width="24" height="24" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="14" fill="#1D4ED8"></rect><rect x="11" y="14" width="38" height="34" rx="6" fill="#FFFFFF"></rect><path d="M17 14h26a6 6 0 0 1 6 6v3H11v-3a6 6 0 0 1 6-6z" fill="#BFD0FF"></path><rect x="19" y="9" width="4" height="9" rx="2" fill="#FFFFFF"></rect><rect x="37" y="9" width="4" height="9" rx="2" fill="#FFFFFF"></rect><rect x="15" y="27" width="13" height="5" rx="2.5" fill="#F5B83D"></rect><rect x="31" y="27" width="14" height="5" rx="2.5" fill="#F5B83D"></rect><rect x="15" y="34" width="18" height="5" rx="2.5" fill="#8B5CF6"></rect><rect x="24" y="41" width="21" height="5" rx="2.5" fill="#3730A3"></rect></svg>משמרות</span>
     <h1>בדיקת טלפון</h1>
-    <p class="muted">דף בדיקה בלבד, בלי שמות ובלי סידור אמיתי. עוברים על החלקים לפי הסדר ומצלמים את המסך בסוף כל שלב.</p>
+    <p class="lead">דף בדיקה בלבד, בלי שמות ובלי סידור אמיתי. עוברים על החלקים לפי הסדר ומצלמים את המסך בסוף כל שלב.</p>
   </header>
 
-  <!-- 0. Where am I -->
+  <!-- 1. Where am I -->
   <section class="card" id="where">
     <h2><span class="num">1</span> איפה הדף פתוח עכשיו</h2>
     <div class="ctx-badge" id="ctxBadge">בודק…</div>
-    <p class="muted small" id="ctxHow"></p>
+    <p class="muted" id="ctxHow"></p>
     <div class="pick" id="ctxPick" hidden>
-      <span class="small">לא בטוח איפה אני? בוחרים ידנית:</span>
+      <span>לא בטוחים איפה הדף פתוח? אפשר לבחור:</span>
       <div class="row">
         <button type="button" class="chip" data-ctx="wa">חלון של וואטסאפ</button>
         <button type="button" class="chip" data-ctx="browser">ספארי / כרום</button>
@@ -44,50 +46,62 @@
     </div>
   </section>
 
-  <!-- 1. Entry / identity -->
+  <!-- 2. Entry / identity -->
   <section class="card" id="entry">
     <h2><span class="num">2</span> כניסה וזהות</h2>
     <div class="id-box" id="idBox">
-      <span class="small muted">זהות הבדיקה בטלפון הזה</span>
+      <span class="muted">זהות הבדיקה בטלפון הזה</span>
       <strong class="id" id="idValue">אין עדיין</strong>
-      <span class="small" id="idBorn"></span>
+      <span id="idBorn"></span>
     </div>
     <ul class="checks" id="idChecks"></ul>
-    <button type="button" class="btn primary" id="enterBtn">כניסה לסידור</button>
-    <p class="muted small" id="entryHint">הכפתור יוצר זהות בדיקה (מספר אקראי) ושומר אותה בטלפון. אחר כך פותחים את הדף במקום אחר ובודקים אם אותו מספר מופיע.</p>
+    <button type="button" class="btn primary big" id="enterBtn">כניסה לסידור</button>
+    <p class="muted" id="entryHint">הכפתור יוצר זהות בדיקה (מספר אקראי) ושומר אותה בטלפון. אחר כך פותחים את הדף במקום אחר ובודקים אם אותו מספר מופיע.</p>
     <details class="trail">
-      <summary>המסלול של הזהות</summary>
+      <summary>המסלול של הזהות ▾</summary>
       <ol id="trailList"></ol>
     </details>
-    <button type="button" class="btn ghost small-btn" id="resetBtn">איפוס הבדיקה</button>
+    <button type="button" class="btn quiet muted" id="resetBtn">↺ איפוס הבדיקה</button>
   </section>
 
-  <!-- 2. Home screen -->
+  <!-- 3. Home screen -->
   <section class="card" id="install">
     <h2><span class="num">3</span> הוספה למסך הבית</h2>
     <div id="installSteps"></div>
-    <button type="button" class="btn primary" id="installBtn" hidden>התקנה למסך הבית</button>
+    <button type="button" class="btn primary" id="installBtn" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"></path></svg>
+      התקנה למסך הבית</button>
   </section>
 
-  <!-- 3. Share -->
+  <!-- 4. Share -->
   <section class="card" id="share">
     <h2><span class="num">4</span> שיתוף לוואטסאפ</h2>
-    <p class="muted small">זו תמונת סידור לדוגמה. שולחים אותה לעצמכם או לקבוצת בדיקה, לא לקבוצה של הצוות.</p>
+    <p class="muted">זו תמונת סידור לדוגמה, באותו מבנה כמו באפליקציה: שמות בצד, ימים למעלה. שולחים אותה לעצמכם או לקבוצת בדיקה, לא לקבוצה של הצוות.</p>
     <canvas id="shot" width="1080" height="1350" aria-label="תמונת סידור לדוגמה" role="img"></canvas>
     <div class="stack">
-      <button type="button" class="btn primary" id="shareBoth">שיתוף תמונה + טקסט</button>
+      <button type="button" class="btn wa" id="shareBoth">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"></path></svg>
+        שיתוף לוואטסאפ: תמונה + טקסט</button>
       <div class="row2">
-        <button type="button" class="btn" id="shareImg">תמונה בלבד</button>
-        <button type="button" class="btn" id="shareText">טקסט בלבד</button>
+        <button type="button" class="btn" id="shareImg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path></svg>
+          תמונה בלבד</button>
+        <button type="button" class="btn" id="shareText">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+          טקסט בלבד</button>
       </div>
       <div class="row2">
-        <button type="button" class="btn ghost" id="saveImg">שמירת התמונה</button>
-        <button type="button" class="btn ghost" id="copyText">העתקת הטקסט</button>
+        <button type="button" class="btn quiet" id="saveImg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+          שמירת התמונה</button>
+        <button type="button" class="btn quiet" id="copyText">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>
+          העתקת הטקסט</button>
       </div>
     </div>
-    <p class="small" id="shareLast"></p>
+    <p class="status-line" id="shareLast"></p>
     <div class="ask" id="shareAsk" hidden>
-      <span class="small"><strong>מה הגיע בוואטסאפ?</strong></span>
+      <strong>מה הגיע בוואטסאפ?</strong>
       <div class="row wrap">
         <button type="button" class="chip" data-got="both">תמונה + טקסט</button>
         <button type="button" class="chip" data-got="img">רק תמונה</button>
@@ -97,41 +111,54 @@
     </div>
   </section>
 
-  <!-- 4. Notifications -->
+  <!-- 5. Notifications -->
   <section class="card" id="notify">
     <h2><span class="num">5</span> התראות</h2>
     <ul class="checks" id="notifChecks"></ul>
-    <p class="muted small" id="notifHint"></p>
+    <p class="note" id="notifHint"></p>
     <div class="stack">
-      <button type="button" class="btn primary" id="permBtn">אישור התראות</button>
+      <button type="button" class="btn primary" id="permBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg>
+        אישור התראות</button>
       <div class="row2">
         <button type="button" class="btn" id="notifNow">התראה עכשיו</button>
-        <button type="button" class="btn" id="notifLater">התראה בעוד 10 שניות</button>
+        <button type="button" class="btn" id="notifLater">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
+          בעוד 10 שניות</button>
       </div>
       <div class="row2">
-        <button type="button" class="btn ghost" id="pushBtn">בדיקת Push</button>
-        <button type="button" class="btn ghost" id="badgeBtn">מספר על הסמל</button>
+        <button type="button" class="btn quiet" id="pushBtn">בדיקת Push</button>
+        <button type="button" class="btn quiet" id="badgeBtn">מספר על הסמל</button>
       </div>
     </div>
-    <p class="small" id="notifLast"></p>
+    <p class="status-line" id="notifLast"></p>
   </section>
 
-  <!-- 5. Results -->
+  <!-- 6. Results -->
   <section class="card results" id="results">
     <h2><span class="num">6</span> תוצאות</h2>
-    <p class="muted small">את החלק הזה מצלמים בסוף, בכל מקום שבו הדף נפתח.</p>
+    <p class="muted">את החלק הזה מצלמים בסוף, בכל מקום שבו הדף נפתח.</p>
     <table class="res" id="resTable"><tbody></tbody></table>
-    <div class="row2">
-      <button type="button" class="btn" id="copyRes">העתקת התוצאות</button>
-      <button type="button" class="btn" id="shareRes">שליחת התוצאות</button>
-    </div>
-    <p class="tiny muted" id="ua" dir="ltr"></p>
+    <button type="button" class="btn" id="copyRes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>
+      העתקת התוצאות</button>
+    <details class="trail">
+      <summary>פרטי הטלפון ▾</summary>
+      <p class="ua" id="ua" dir="ltr"></p>
+    </details>
   </section>
 
-  <footer class="tiny muted foot">גרסת בדיקה <span id="ver"></span></footer>
+  <footer class="foot">גרסת בדיקה <span id="ver"></span></footer>
+
+  <div class="bar">
+    <button type="button" class="btn jump" id="toResults">↓ לתוצאות</button>
+    <button type="button" class="btn primary" id="shareRes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"></path></svg>
+      שליחת התוצאות</button>
+  </div>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

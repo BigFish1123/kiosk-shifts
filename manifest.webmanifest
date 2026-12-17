@@ -1,17 +1,32 @@
 {
-  "name": "סידור עבודה · בדיקה",
-  "short_name": "סידור",
+  "name": "משמרות · בדיקה",
+  "short_name": "משמרות",
   "description": "דף בדיקה לטלפון: כניסה, מסך הבית, שיתוף והתראות",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F5F4F0",
-  "theme_color": "#F5F4F0",
+  "background_color": "#F1F0EC",
+  "theme_color": "#F1F0EC",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png?v=4",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png?v=4",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png?v=4",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

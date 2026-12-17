@@ -1,7 +1,7 @@
 /* Kiosk shifts: real-phone test page. No names, no real schedules, no server. */
 (function () {
   'use strict';
-  var VERSION = '2026-12-14.3';
+  var VERSION = '2026-12-17.1';
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent || '';
   var DIR = location.pathname.replace(/[^/]*$/, '') || '/';
@@ -29,7 +29,7 @@
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function parse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
   function li(kind, text) {
-    var sym = kind === 'ok' ? '✓' : kind === 'no' ? '✗' : '?';
+    var sym = kind === 'ok' ? '✓' : kind === 'no' ? '✕' : '!';
     return '<li><span class="mark ' + kind + '">' + sym + '</span><span>' + text + '</span></li>';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -181,12 +181,12 @@
     } else if (isIOS && iosOtherBrowser) {
       s = '<ol class="steps"><li>לבדיקה הזו פותחים את הדף בספארי.</li></ol>';
     } else if (isIOS) {
-      s = '<ol class="steps"><li>לוחצים על כפתור השיתוף של ספארי (ריבוע עם חץ למעלה).</li><li>גוללים ובוחרים "הוספה למסך הבית".</li><li>בוחרים "פתיחה כאפליקציית רשת" אם מופיע, ולוחצים "הוספה".</li><li>סוגרים את ספארי ופותחים את "סידור" ממסך הבית.</li></ol>' +
+      s = '<ol class="steps"><li>לוחצים על כפתור השיתוף של ספארי (ריבוע עם חץ למעלה).</li><li>גוללים ובוחרים "הוספה למסך הבית".</li><li>בוחרים "פתיחה כאפליקציית רשת" אם מופיע, ולוחצים "הוספה".</li><li>סוגרים את ספארי ופותחים את "משמרות" ממסך הבית.</li></ol>' +
         (iosVer && iosVer < 17.2 ? '<ul class="checks">' + li('maybe', 'גרסת iOS ' + iosVer + '. העברת הזהות למסך הבית נתמכת מגרסה 17.2.') + '</ul>' : '');
     } else if (isAndroid) {
-      s = '<ol class="steps"><li>אם הדף נפתח בתוך וואטסאפ: תפריט שלוש הנקודות ← "פתיחה בכרום".</li><li>בכרום: הכפתור למטה, או תפריט שלוש הנקודות ← "הוספה למסך הבית" / "התקנת אפליקציה".</li><li>פותחים את "סידור" ממסך הבית.</li></ol>';
+      s = '<ol class="steps"><li>אם הדף נפתח בתוך וואטסאפ: תפריט שלוש הנקודות ← "פתיחה בכרום".</li><li>בכרום: הכפתור למטה, או תפריט שלוש הנקודות ← "הוספה למסך הבית" / "התקנת אפליקציה".</li><li>פותחים את "משמרות" ממסך הבית.</li></ol>';
     } else {
-      s = '<p class="muted small">הבדיקה מיועדת לטלפון. במחשב אפשר רק לראות את הדף.</p>';
+      s = '<p class="muted">הבדיקה מיועדת לטלפון. במחשב אפשר רק לראות את הדף.</p>';
     }
     box.innerHTML = s;
     $('installBtn').hidden = !deferredPrompt || c === 'home';
@@ -198,52 +198,93 @@
   var shotFile = null, shotBlob = null, shotTime = '';
 
   function drawShot() {
+    // Same layout as the app's WhatsApp picture: names down the side, days across the top,
+    // one shift tag per cell (letter + start + end). Always light, so it reads well on any phone.
     var cv = $('shot'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
     var F = 'Heebo, system-ui, -apple-system, Arial, sans-serif';
+    var C = { card: '#FFFFFF', ink: '#1A1A18', muted: '#5C5A55', grid: '#DCD8D0', bg: '#F1F0EC', accent: '#1D4ED8' };
+    var T = {
+      m: { n: 'בוקר', L: 'ב', s: '06:00', e: '14:00', c: '#7A3E0A', b: '#F8DDA6' },
+      d: { n: 'צהריים', L: 'צ', s: '10:00', e: '18:00', c: '#0B5E56', b: '#BFEBE2' },
+      v: { n: 'ערב', L: 'ע', s: '14:00', e: '22:00', c: '#4A27AE', b: '#D9D0F8' },
+      n: { n: 'לילה', L: 'ל', s: '22:00', e: '06:00', c: '#2C3290', b: '#CDD4F7' }
+    };
+    // 6 placeholder workers x 7 days. '-' = day off. No real names, no real schedule.
+    var plan = ['mm-vvnd', 'vnnd-mm', 'n-mmvv-', 'dvv-nnm', '-dmmd-v', 'mn-dvvn'];
     shotTime = stamp();
-    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#F5F4F0'; g.fillRect(0, 0, W, 230);
     try { g.direction = 'rtl'; } catch (e) {}
-    g.textAlign = 'right'; g.textBaseline = 'alphabetic';
-    g.fillStyle = '#5C5A55'; g.font = '500 38px ' + F; g.fillText('קיוסק · סידור עבודה', W - 64, 92);
-    g.fillStyle = '#1A1A18'; g.font = '800 68px ' + F; g.fillText('שבוע לדוגמה', W - 64, 176);
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = C.card; g.fillRect(0, 0, W, H);
 
-    var days = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
-    var shifts = [
-      { n: 'בוקר', h: '06–14', c: '#92400E', b: '#FEF0C7' },
-      { n: 'ערב', h: '14–22', c: '#6D28D9', b: '#EDE7FE' },
-      { n: 'לילה', h: '22–06', c: '#3730A3', b: '#E2E6FF' }
-    ];
-    var x0 = 64, y0 = 290, labelW = 170, gridW = W - 128 - labelW, cw = gridW / 7, rowH = 250;
-    // day header (right to left)
-    g.textAlign = 'center'; g.font = '700 40px ' + F; g.fillStyle = '#1A1A18';
-    for (var d = 0; d < 7; d++) {
-      var cx = W - 64 - labelW - cw * d - cw / 2; g.fillText(days[d], cx, y0 - 22);
+    var M = 40, R = W - M;
+    // header: logo + app name on the right, week on the left
+    drawLogo(g, R - 64, 44, 64);
+    g.textAlign = 'right'; g.fillStyle = C.ink; g.font = '800 50px ' + F; g.fillText('משמרות', R - 84, 94);
+    g.textAlign = 'left'; g.font = '700 40px ' + F; g.fillText('שבוע לדוגמה', M, 94);
+    g.fillStyle = C.grid; g.fillRect(M, 136, W - 2 * M, 2);
+
+    var nameW = 150, cols = 7, cw = (W - 2 * M - nameW) / cols, top = 138, headH = 100, rowH = 152;
+    var days = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'], dates = ['20.12', '21.12', '22.12', '23.12', '24.12', '25.12', '26.12'];
+    function colX(d) { return R - nameW - cw * (d + 1); } // right-to-left
+    g.textAlign = 'center';
+    for (var d = 0; d < cols; d++) {
+      var cx = colX(d) + cw / 2;
+      g.fillStyle = C.grid; g.fillRect(colX(d) + cw - 1, top, 2, headH + rowH * plan.length);
+      g.fillStyle = C.ink; g.font = '800 42px ' + F; g.fillText(days[d], cx, top + 54);
+      g.fillStyle = C.muted; g.font = '500 28px ' + F; ltrCenter(g, dates[d], cx, top + 88);
     }
-    for (var r = 0; r < shifts.length; r++) {
-      var s = shifts[r], y = y0 + r * (rowH + 16);
-      g.textAlign = 'right'; g.fillStyle = s.c; g.font = '800 42px ' + F; g.fillText(s.n, W - 64, y + 96);
-      g.fillStyle = '#5C5A55'; g.font = '500 32px ' + F; ltr(g, s.h, W - 64, y + 142);
-      for (d = 0; d < 7; d++) {
-        var bx = W - 64 - labelW - cw * (d + 1) + 6, bw = cw - 12;
-        g.fillStyle = s.b; roundRect(g, bx, y, bw, rowH, 18); g.fill();
-        g.fillStyle = s.c; g.textAlign = 'center'; g.font = '700 34px ' + F;
-        var a = ((d * 3 + r * 2) % 6) + 1, b2 = ((a - 1 + 1 + ((d + r) % 5)) % 6) + 1;
-        g.fillText('עובד ' + a, bx + bw / 2, y + 100);
-        if ((d + r) % 3 !== 1) g.fillText('עובד ' + b2, bx + bw / 2, y + 160);
+    var used = {};
+    for (var r = 0; r < plan.length; r++) {
+      var y = top + headH + r * rowH;
+      g.fillStyle = C.grid; g.fillRect(M, y, W - 2 * M, 2);
+      g.textAlign = 'right'; g.fillStyle = C.ink; g.font = '800 34px ' + F;
+      g.fillText('עובד', R - 10, y + rowH / 2 - 4); g.fillText(String(r + 1), R - 10, y + rowH / 2 + 38);
+      for (d = 0; d < cols; d++) {
+        var k = plan[r].charAt(d); if (k === '-') continue;
+        var t = T[k]; used[k] = true;
+        var bx = colX(d) + 7, bw = cw - 14, by = y + 10, bh = rowH - 20;
+        g.fillStyle = t.b; roundRect(g, bx, by, bw, bh, 11); g.fill();
+        g.fillStyle = t.c; g.textAlign = 'center';
+        g.font = '900 30px ' + F; g.fillText(t.L, bx + bw / 2, by + 38);
+        g.font = '800 30px ' + F; ltrCenter(g, t.s, bx + bw / 2, by + 78); ltrCenter(g, t.e, bx + bw / 2, by + 114);
       }
     }
+    var gy = top + headH + plan.length * rowH;
+    g.fillStyle = C.grid; g.fillRect(M, gy, W - 2 * M, 2);
+    // legend: every colour with its word
+    var keys = ['m', 'd', 'v', 'n'].filter(function (k) { return used[k]; });
+    g.font = '500 30px ' + F;
+    var items = keys.map(function (k) { return { t: T[k], w: 44 + 12 + g.measureText(T[k].n).width }; });
+    var total = items.reduce(function (a, it) { return a + it.w; }, 0) + 40 * (items.length - 1);
+    var x = W / 2 + total / 2, ly = gy + 70;
+    items.forEach(function (it) {
+      g.fillStyle = it.t.c; roundRect(g, x - 44, ly - 34, 44, 44, 8); g.fill();
+      g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '900 28px ' + F; g.fillText(it.t.L, x - 22, ly - 2);
+      g.fillStyle = C.muted; g.textAlign = 'right'; g.font = '500 30px ' + F; g.fillText(it.t.n, x - 56, ly);
+      x -= it.w + 40;
+    });
     // caption inside the picture, so it survives if the text is dropped
-    var cy = y0 + 3 * (rowH + 16) + 40;
-    g.fillStyle = '#ECEAE4'; roundRect(g, x0, cy, W - 128, 150, 24); g.fill();
-    g.fillStyle = '#1A1A18'; g.textAlign = 'right'; g.font = '700 38px ' + F;
-    g.fillText('הסידור לשבוע הבא מוכן · הודעת בדיקה', W - 100, cy + 62);
-    g.fillStyle = '#5C5A55'; g.font = '500 32px ' + F;
-    g.fillText('נוצר \u200E' + shotTime + '\u200F · אין כאן שמות אמיתיים', W - 100, cy + 114);
+    g.textAlign = 'center'; g.fillStyle = C.muted; g.font = '500 28px ' + F;
+    g.fillText('הודעת בדיקה, בלי שמות אמיתיים · נוצר \u200E' + shotTime + '\u200F', W / 2, H - 40);
     cv.toBlob(function (bl) {
       shotBlob = bl;
-      try { shotFile = new File([bl], 'sidur-test.png', { type: 'image/png' }); } catch (e) { shotFile = null; }
+      try { shotFile = new File([bl], 'mishmarot-test.png', { type: 'image/png' }); } catch (e) { shotFile = null; }
     }, 'image/png');
+  }
+  function ltrCenter(g, text, cx, y) {
+    var saved = g.textAlign;
+    try { g.direction = 'ltr'; } catch (e) {}
+    g.textAlign = 'center'; g.fillText(text, cx, y);
+    try { g.direction = 'rtl'; } catch (e) {}
+    g.textAlign = saved;
+  }
+  function drawLogo(g, x, y, size) {
+    var k = size / 60;
+    function rr(rx, ry, w, h, r, c) { g.fillStyle = c; roundRect(g, x + rx * k, y + ry * k, w * k, h * k, r * k); g.fill(); }
+    rr(0, 0, 60, 60, 14, '#1D4ED8'); rr(11, 14, 38, 34, 6, '#FFFFFF'); rr(11, 14, 38, 9, 6, '#BFD0FF');
+    g.fillStyle = '#BFD0FF'; g.fillRect(x + 11 * k, y + 19 * k, 38 * k, 4 * k);
+    rr(19, 9, 4, 9, 2, '#FFFFFF'); rr(37, 9, 4, 9, 2, '#FFFFFF');
+    rr(15, 27, 13, 5, 2.5, '#F5B83D'); rr(31, 27, 14, 5, 2.5, '#F5B83D'); rr(15, 34, 18, 5, 2.5, '#8B5CF6'); rr(24, 41, 21, 5, 2.5, '#3730A3');
   }
   // Hours and times are numbers: draw them left to right so 06–14 doesn't flip.
   function ltr(g, text, xRight, y) {
@@ -329,13 +370,14 @@
   function renderNotif() {
     var s = notifSupport(), h = '';
     h += li(s.sw ? (swReg ? 'ok' : 'maybe') : 'no', 'Service worker: ' + (s.sw ? (swReg ? 'פעיל' : 'נטען…') : 'לא נתמך'));
-    h += li(s.notif ? 'ok' : 'no', 'התראות בדפדפן הזה: ' + (s.notif ? 'נתמכות' : 'לא נתמכות כאן'));
-    h += li(s.perm === 'granted' ? 'ok' : s.perm === 'denied' ? 'no' : 'maybe', 'הרשאה: ' + PERM[s.perm]);
-    h += li(s.push ? 'ok' : 'no', 'Push מהשרת (לתזכורות אמיתיות): ' + (s.push ? 'יש תמיכה' : 'אין תמיכה כאן'));
+    var expectNone = isIOS && ctx() !== 'home';
+    h += li(s.notif ? 'ok' : (expectNone ? 'maybe' : 'no'), 'התראות בדפדפן הזה: ' + (s.notif ? 'נתמכות' : expectNone ? 'לא כאן, וזה צפוי' : 'לא נתמכות כאן'));
+    h += li(s.perm === 'granted' ? 'ok' : (s.perm === 'denied' && !expectNone) ? 'no' : 'maybe', 'הרשאה: ' + PERM[s.perm]);
+    h += li(s.push ? 'ok' : (expectNone ? 'maybe' : 'no'), 'Push מהשרת (לתזכורות אמיתיות): ' + (s.push ? 'יש תמיכה' : expectNone ? 'לא כאן, וזה צפוי' : 'אין תמיכה כאן'));
     $('notifChecks').innerHTML = h;
     var hint = '';
-    if (isIOS && ctx() !== 'home') hint = 'באייפון התראות עובדות רק מהסמל במסך הבית (iOS 16.4 ומעלה). את החלק הזה עושים שם.';
-    else if (s.perm === 'denied') hint = isIOS ? 'ההתראות נחסמו. פותחים הגדרות ← התראות ← סידור ומאשרים.' : 'ההתראות נחסמו. הגדרות האתר בכרום ← התראות ← לאפשר.';
+    if (isIOS && ctx() !== 'home') hint = 'באייפון התראות עובדות רק מהסמל במסך הבית (iOS 16.4 ומעלה), אז כאן זה צפוי. את החלק הזה עושים אחרי שלב 3, מהסמל.';
+    else if (s.perm === 'denied') hint = isIOS ? 'ההתראות כבויות כרגע. כדי להדליק: הגדרות הטלפון ← התראות ← משמרות ← לאפשר.' : 'ההתראות כבויות כרגע לאתר הזה. כדי להדליק: בכרום, הגדרות האתר ← התראות ← לאפשר.';
     $('notifHint').textContent = hint;
     setRes('notif_support_' + ctx(), (s.notif ? 'כן' : 'לא') + ' · הרשאה: ' + PERM[s.perm] + ' · Push: ' + (s.push ? 'כן' : 'לא'));
   }
@@ -430,24 +472,30 @@
     var keys = Object.keys(LABELS).filter(function (k) { return res[k]; });
     if (keys.length) {
       rows += '<tr class="sec"><th colspan="2">מה נבדק במקום הזה</th></tr>';
-      rows += keys.map(function (k) { return '<tr><th>' + LABELS[k] + '</th><td>' + esc(res[k].v) + ' <span class="tiny muted">' + res[k].t + '</span></td></tr>'; }).join('');
+      rows += keys.map(function (k) { return '<tr><th>' + LABELS[k] + '</th><td>' + esc(res[k].v) + ' <span class="when">' + res[k].t + '</span></td></tr>'; }).join('');
     }
     $('resTable').tBodies[0].innerHTML = rows;
   }
   function resultsText() {
-    var lines = ['בדיקת טלפון · סידור עבודה (' + VERSION + ')'];
+    var lines = ['בדיקת טלפון · משמרות (' + VERSION + ')'];
     envRows().forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
     Object.keys(LABELS).forEach(function (k) { if (res[k]) lines.push(LABELS[k] + ': ' + res[k].v + ' (' + res[k].t + ')'); });
     lines.push('UA: ' + ua);
     return lines.join('\n');
   }
   $('copyRes').addEventListener('click', function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(resultsText()).then(function () { toast('התוצאות הועתקו.'); }, function () { toast('ההעתקה נכשלה. מצלמים מסך.'); });
-    else toast('אין העתקה כאן. מצלמים מסך.');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(resultsText()).then(function () { toast('התוצאות הועתקו.'); }, function () { toast('ההעתקה לא עבדה כאן. צילום מסך עושה את אותה עבודה.'); });
+    else toast('אין העתקה כאן. צילום מסך עושה את אותה עבודה.');
   });
   $('shareRes').addEventListener('click', function () {
     if (navigator.share) navigator.share({ text: resultsText() }).catch(function () {});
-    else toast('אין שיתוף כאן. מצלמים מסך.');
+    else toast('אין שיתוף כאן. צילום מסך עושה את אותה עבודה.');
+  });
+
+  $('toResults').addEventListener('click', function () {
+    renderResults();
+    var el = $('results'), smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
   });
 
   /* ---------- start ---------- */
@@ -460,7 +508,7 @@
   renderNotif();
   renderResults();
   if (/[?&]from=notif/.test(location.search)) setRes('notif_click', 'האפליקציה נפתחה מהתראה ' + hm());
-  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 40px Heebo'), document.fonts.load('500 40px Heebo'), document.fonts.load('700 40px Heebo')]) : Promise.resolve();
+  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 40px Heebo'), document.fonts.load('500 40px Heebo'), document.fonts.load('700 40px Heebo'), document.fonts.load('900 40px Heebo')]) : Promise.resolve();
   Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 2500); })]).then(drawShot, drawShot);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { renderNotif(); renderResults(); } });
 })();

@@ -4,7 +4,9 @@ A one-page test for the kiosk shift app, run before the real build. It checks th
 
 No names, no real schedule, no database, no server. Everything stays on the phone.
 
-Live page (after GitHub Pages is on): https://bigfish1123.github.io/kiosk-shifts/
+Live page: https://bigfish1123.github.io/kiosk-shifts/
+
+Since Dec 17 the page has the same look as the prototype (משמרות logo and name, 6px corners, the new shift colours, light/dark following the phone). If an older "סידור" icon is already on a home screen, delete it and add the page again, so the name, icon and identity test start fresh.
 
 ## Test checklist (about 15 minutes per phone)
 
@@ -24,7 +26,7 @@ Phones: Eddy's iPhone, plus one teammate's Android. Send the link to yourself (o
 
 **C. Add to home screen**
 9. iPhone: Safari share button → Add to Home Screen → Add. Android: the install button in section 3, or ⋮ → Add to Home screen / Install app.
-10. Close the browser and open **סידור** from the home screen. Section 1 should say "אפליקציה ממסך הבית".
+10. Close the browser and open **משמרות** from the home screen. Section 1 should say "אפליקציה ממסך הבית".
 11. Section 2: is it the same T-number as in Safari/Chrome? (iPhone needs iOS 17.2 or newer for this.)
 
 **D. Notifications (from the home-screen app)**
@@ -50,7 +52,7 @@ To start over: **איפוס הבדיקה** in section 2 (it only clears the plac
 2. לוחצים **כניסה לסידור** ורושמים את המספר (T-…). צילום מסך.
 3. פותחים בספארי / כרום. בודקים אם זה אותו מספר. אם אין, לוחצים שוב כניסה.
 4. שיתוף: תמונה + טקסט, תמונה בלבד, טקסט בלבד. אחרי כל אחד מסמנים מה הגיע בוואטסאפ. צילום מסך.
-5. מוסיפים למסך הבית, סוגרים את הדפדפן ופותחים את "סידור" מהסמל.
+5. מוסיפים למסך הבית, סוגרים את הדפדפן ופותחים את "משמרות" מהסמל.
 6. בודקים אם זה אותו מספר.
 7. התראות: אישור, התראה עכשיו, התראה בעוד 10 שניות עם מסך נעול, בדיקת Push, לחיצה על התראה.
 8. שיתוף פעם נוספת מתוך האפליקציה. צילום מסך.
