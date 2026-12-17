@@ -1,21 +1,33 @@
-/* משמרות · phone test page. Same look as the prototype (Dec 17 style rules). */
+/* משמרות · phone test page. Same look as the prototype (Dec 18 design pass on top of the 10 style rules). */
+/* Fonts are served from this site (fonts/), so they load on any phone and stay cached in the home-screen app. SIL Open Font License, see fonts/OFL-LICENSE.txt */
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?v=1) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-500-normal.woff2?v=1) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-500-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2?v=1) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2?v=1) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-latin-500-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-latin-600-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --bg:#F1F0EC;--card:#FFFFFF;--ink:#1A1A18;--muted:#5C5A55;--line:#E8E5DE;--grid:#DCD8D0;--chip:#ECEAE4;
-  --accent:#1D4ED8;--accentInk:#FFFFFF;--accentSoft:#E3EAFD;--edge:#8C887F;
-  --warn:#B91C1C;--warnBg:#FDECEC;--amber:#92400E;--amberBg:#FEF3C7;--amberLine:#E3A008;
+  --bg:#ECEEF1;--card:#FFFFFF;--ink:#14171C;--muted:#525965;--line:#E2E5EA;--grid:#D7DBE1;--chip:#E9ECF0;--today:#F1F3F6;
+  --accent:#14171C;--accentInk:#FFFFFF;--edge:#7C8492;
+  --warn:#B42318;--warnBg:#FDECEA;--amber:#8A4B00;--amberBg:#FCEFC7;--amberLine:#E3A008;
   --wa:#0F7A3F;--waInk:#FFFFFF;
+  --font:'IBM Plex Sans Hebrew',system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --digits:'IBM Plex Sans Condensed','IBM Plex Sans Hebrew',system-ui,sans-serif;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#121212;--card:#1E1E1F;--ink:#EDEBE7;--muted:#A29E97;--line:#2E2E30;--grid:#38383A;--chip:#2A2A2C;
-    --accent:#7EA6FF;--accentInk:#0B1020;--accentSoft:#1C2643;--edge:#7A766E;
-    --warn:#F87171;--warnBg:#3A1717;--amber:#FBBF24;--amberBg:#3A2C0E;--amberLine:#B7791F;
-    --wa:#25A55F;--waInk:#04140A}
+  :root{--bg:#0E1013;--card:#191C21;--ink:#ECEEF2;--muted:#A6ACB7;--line:#2B3037;--grid:#353B44;--chip:#272B32;--today:#20242A;
+    --accent:#F1F3F6;--accentInk:#0E1013;--edge:#7B8390;
+    --warn:#F97066;--warnBg:#3A1716;--amber:#F5C04A;--amberBg:#3A2C0E;--amberLine:#B7791F}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:15px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;line-height:1.5}
+body{font-family:var(--font);font-size:15px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;line-height:1.5}
 button{font-family:inherit;transition:background-color .12s ease-out,color .12s ease-out,opacity .12s ease-out,transform .08s ease-out;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.98)}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -25,9 +37,10 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outli
 .top{display:flex;flex-direction:column;gap:6px;padding:0 6px 4px}
 .kicker{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--muted)}
 .kicker svg{flex:none;display:block}
-h1{margin:0;font-size:32px;font-weight:800;line-height:1.15}
-h2{margin:0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;line-height:1.3}
-.num{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--accent);color:var(--accentInk);font-size:16px;font-weight:800}
+h1{margin:0;font-size:32px;font-weight:700;line-height:1.15}
+h2{margin:0;font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;line-height:1.3}
+.n,.num{font-family:var(--digits)}
+.num{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--accent);color:var(--accentInk);font-size:16px;font-weight:700}
 p{margin:0}
 .muted{color:var(--muted)}
 .small,.tiny{font-size:15px}
@@ -37,16 +50,16 @@ p{margin:0}
 .card{background:var(--card);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px}
 
 /* Three button styles: main (filled), second (outlined), quiet (text only) */
-.btn{min-height:48px;border-radius:6px;border:1.5px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:700;padding:0 12px;cursor:pointer;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.25}
+.btn{min-height:48px;border-radius:6px;border:1.5px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:600;padding:0 12px;cursor:pointer;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.25}
 .btn svg{flex:none;width:20px;height:20px}
-.btn.primary{background:var(--accent);color:var(--accentInk);border:none;min-height:56px;font-size:18px;font-weight:800}
+.btn.primary{background:var(--accent);color:var(--accentInk);border:none;min-height:56px;font-size:18px;font-weight:700}
 .btn.primary.big{min-height:60px;font-size:19px}
-.btn.wa{background:var(--wa);color:var(--waInk);border:none;min-height:56px;font-size:18px;font-weight:800}
-.btn.quiet{border:none;min-height:44px;font-weight:700;color:var(--accent)}
-.btn.quiet.muted{color:var(--muted);font-weight:500}
+.btn.wa{background:var(--wa);color:var(--waInk);border:none;min-height:56px;font-size:18px;font-weight:700}
+.btn.quiet{border:none;min-height:44px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.btn.quiet.muted{color:var(--muted);font-weight:500;text-decoration:none}
 .btn:disabled{opacity:.5}
 
-.chip{min-height:44px;border-radius:6px;border:1.5px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:700;padding:0 14px;cursor:pointer}
+.chip{min-height:44px;border-radius:6px;border:1.5px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:600;padding:0 14px;cursor:pointer}
 .chip.on{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
 .row{display:flex;gap:8px}
 .row.wrap{flex-wrap:wrap}
@@ -56,7 +69,7 @@ p{margin:0}
 .stack{display:flex;flex-direction:column;gap:8px}
 
 /* Where the page is open */
-.ctx-badge{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;padding:12px 14px;border-radius:6px;background:var(--bg);border-inline-start:4px solid var(--edge)}
+.ctx-badge{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;padding:12px 14px;border-radius:6px;background:var(--bg);border-inline-start:4px solid var(--edge)}
 .ctx-badge::before{content:"";flex:none;width:10px;height:10px;border-radius:999px;background:var(--edge)}
 .ctx-badge.home{border-inline-start-color:var(--accent)}
 .ctx-badge.home::before{background:var(--accent)}
@@ -65,33 +78,33 @@ p{margin:0}
 .pick{display:flex;flex-direction:column;gap:8px}
 
 .id-box{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:6px;border:1.5px dashed var(--edge)}
-.id{font-size:32px;font-weight:800;letter-spacing:1px;direction:ltr;text-align:right}
+.id{font-family:var(--digits);font-size:34px;font-weight:600;letter-spacing:.5px;direction:ltr;text-align:right}
 
-/* Result lines: every mark comes with its words. Blue = fine, amber = worth a look, red = a real problem */
+/* Result lines: every mark comes with its words. Grey tick = fine, amber = worth a look, red = a real problem */
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
-.mark{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:4px;font-size:14px;font-weight:900;margin-top:1px}
-.mark.ok{background:var(--accentSoft);color:var(--accent)}
+.mark{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:4px;font-size:15px;font-weight:700;margin-top:1px}
+.mark.ok{background:var(--chip);color:var(--ink)}
 .mark.no{background:var(--warnBg);color:var(--warn)}
 .mark.maybe{background:var(--amberBg);color:var(--amber)}
 .note{font-size:15px;line-height:1.5;padding:10px 12px;border-radius:6px;background:var(--amberBg);color:var(--ink);border-inline-start:4px solid var(--amberLine)}
 .note:empty{display:none}
 
-.trail summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.trail summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--muted);min-height:44px;display:flex;align-items:center}
 .trail ol{margin:2px 0 0;padding-inline-start:22px;font-size:15px}
 
 canvas{width:100%;height:auto;border-radius:6px;border:1px solid var(--grid);background:#fff;display:block}
 .ask{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:6px;background:var(--bg)}
 ol.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
-.status-line{font-size:15px;font-weight:700}
+.status-line{font-size:15px;font-weight:600}
 .status-line:empty{display:none}
 
 .res{width:100%;border-collapse:collapse;font-size:15px}
 .res th,.res td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right;vertical-align:top}
 .res th{width:42%;font-weight:500;color:var(--muted)}
-.res td{font-weight:700}
-.res td .when{font-weight:500;color:var(--muted)}
-.res tr.sec th{color:var(--ink);font-weight:800;padding-top:14px;border-bottom:none}
+.res td{font-weight:600}
+.res td .when{font-family:var(--digits);font-weight:500;color:var(--muted)}
+.res tr.sec th{color:var(--ink);font-weight:700;padding-top:14px;border-bottom:none}
 .ua{font-size:15px;color:var(--muted);word-break:break-word}
 
 /* Main button sticks to the bottom */
@@ -99,6 +112,7 @@ ol.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;g
 .bar .btn{min-height:56px}
 .bar .btn.jump{padding:0 14px;width:auto}
 .foot{text-align:center;padding:4px 0 8px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
 .toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 96px);margin:0 auto;max-width:480px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:6px;font-size:15px;font-weight:500;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none;text-align:center;z-index:9}
 .toast.show{opacity:1;transform:none}

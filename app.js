@@ -1,7 +1,7 @@
 /* Kiosk shifts: real-phone test page. No names, no real schedules, no server. */
 (function () {
   'use strict';
-  var VERSION = '2026-12-17.2';
+  var VERSION = '2026-12-18.1';
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent || '';
   var DIR = location.pathname.replace(/[^/]*$/, '') || '/';
@@ -201,13 +201,14 @@
     // Same layout as the app's WhatsApp picture: names down the side, days across the top,
     // one shift tag per cell (letter + start + end). Always light, so it reads well on any phone.
     var cv = $('shot'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
-    var F = 'Heebo, system-ui, -apple-system, Arial, sans-serif';
-    var C = { card: '#FFFFFF', ink: '#1A1A18', muted: '#5C5A55', grid: '#DCD8D0', bg: '#F1F0EC', accent: '#1D4ED8' };
+    var F = "'IBM Plex Sans Hebrew', system-ui, -apple-system, Arial, sans-serif";
+    var FD = "'IBM Plex Sans Condensed', 'IBM Plex Sans Hebrew', system-ui, sans-serif"; // narrow digits for hours
+    var C = { card: '#FFFFFF', ink: '#14171C', muted: '#525965', grid: '#D7DBE1', bg: '#ECEEF1' };
     var T = {
-      m: { n: 'בוקר', L: 'ב', s: '06:00', e: '14:00', c: '#7A3E0A', b: '#F8DDA6' },
-      d: { n: 'צהריים', L: 'צ', s: '10:00', e: '18:00', c: '#0B5E56', b: '#BFEBE2' },
-      v: { n: 'ערב', L: 'ע', s: '14:00', e: '22:00', c: '#4A27AE', b: '#D9D0F8' },
-      n: { n: 'לילה', L: 'ל', s: '22:00', e: '06:00', c: '#2C3290', b: '#CDD4F7' }
+      m: { n: 'בוקר', L: 'ב', s: '06:00', e: '14:00', c: '#643A00', b: '#F6D99A' },
+      d: { n: 'צהריים', L: 'צ', s: '10:00', e: '18:00', c: '#07564E', b: '#BCE9DF' },
+      v: { n: 'ערב', L: 'ע', s: '14:00', e: '22:00', c: '#6A1B8F', b: '#ECCFF4' },
+      n: { n: 'לילה', L: 'ל', s: '22:00', e: '06:00', c: '#1C2C80', b: '#C8D5F5' }
     };
     // 6 placeholder workers x 7 days. '-' = day off. No real names, no real schedule.
     var plan = ['mm-vvdn', 'vnn-dmm', 'n-mmvv-', 'mvv-nn-', '-dmmd-v', 'mn-dvvn'];
@@ -219,8 +220,8 @@
     var M = 40, R = W - M;
     // header: logo + app name on the right, week on the left
     drawLogo(g, R - 64, 44, 64);
-    g.textAlign = 'right'; g.fillStyle = C.ink; g.font = '800 50px ' + F; g.fillText('משמרות', R - 84, 94);
-    g.textAlign = 'left'; g.font = '700 40px ' + F; g.fillText('שבוע לדוגמה', M, 94);
+    g.textAlign = 'right'; g.fillStyle = C.ink; g.font = '700 50px ' + F; g.fillText('משמרות', R - 84, 94);
+    g.textAlign = 'left'; g.font = '600 40px ' + F; g.fillText('שבוע לדוגמה', M, 94);
     g.fillStyle = C.grid; g.fillRect(M, 136, W - 2 * M, 2);
 
     var nameW = 150, cols = 7, cw = (W - 2 * M - nameW) / cols, top = 138, headH = 100, rowH = 152;
@@ -230,23 +231,23 @@
     for (var d = 0; d < cols; d++) {
       var cx = colX(d) + cw / 2;
       g.fillStyle = C.grid; g.fillRect(colX(d) + cw - 1, top, 2, headH + rowH * plan.length);
-      g.fillStyle = C.ink; g.font = '800 42px ' + F; g.fillText(days[d], cx, top + 54);
-      g.fillStyle = C.muted; g.font = '500 28px ' + F; ltrCenter(g, dates[d], cx, top + 88);
+      g.fillStyle = C.ink; g.font = '700 42px ' + F; g.fillText(days[d], cx, top + 54);
+      g.fillStyle = C.muted; g.font = '500 32px ' + FD; ltrCenter(g, dates[d], cx, top + 88);
     }
     var used = {};
     for (var r = 0; r < plan.length; r++) {
       var y = top + headH + r * rowH;
       g.fillStyle = C.grid; g.fillRect(M, y, W - 2 * M, 2);
-      g.textAlign = 'right'; g.fillStyle = C.ink; g.font = '800 34px ' + F;
+      g.textAlign = 'right'; g.fillStyle = C.ink; g.font = '600 36px ' + F;
       g.fillText('עובד', R - 10, y + rowH / 2 - 4); g.fillText(String(r + 1), R - 10, y + rowH / 2 + 38);
       for (d = 0; d < cols; d++) {
         var k = plan[r].charAt(d); if (k === '-') continue;
         var t = T[k]; used[k] = true;
         var bx = colX(d) + 7, bw = cw - 14, by = y + 10, bh = rowH - 20;
-        g.fillStyle = t.b; roundRect(g, bx, by, bw, bh, 11); g.fill();
+        g.fillStyle = t.b; roundRect(g, bx, by, bw, bh, 10); g.fill();
         g.fillStyle = t.c; g.textAlign = 'center';
-        g.font = '900 30px ' + F; g.fillText(t.L, bx + bw / 2, by + 38);
-        g.font = '800 30px ' + F; ltrCenter(g, t.s, bx + bw / 2, by + 78); ltrCenter(g, t.e, bx + bw / 2, by + 114);
+        g.font = '700 34px ' + F; g.fillText(t.L, bx + bw / 2, by + 40);
+        g.font = '600 38px ' + FD; ltrCenter(g, t.s, bx + bw / 2, by + 82); ltrCenter(g, t.e, bx + bw / 2, by + 120);
       }
     }
     var gy = top + headH + plan.length * rowH;
@@ -259,7 +260,7 @@
     var x = W / 2 + total / 2, ly = gy + 70;
     items.forEach(function (it) {
       g.fillStyle = it.t.c; roundRect(g, x - 44, ly - 34, 44, 44, 8); g.fill();
-      g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '900 28px ' + F; g.fillText(it.t.L, x - 22, ly - 2);
+      g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '700 28px ' + F; g.fillText(it.t.L, x - 22, ly - 2);
       g.fillStyle = C.muted; g.textAlign = 'right'; g.font = '500 30px ' + F; g.fillText(it.t.n, x - 56, ly);
       x -= it.w + 40;
     });
@@ -455,7 +456,7 @@
     notif_later_home: 'התראה אחרי 10 שניות', notif_later_browser: 'התראה אחרי 10 ש׳ · דפדפן', notif_later_wa: 'התראה אחרי 10 ש׳ · וואטסאפ',
     push_home: 'מנוי Push', push_browser: 'מנוי Push · דפדפן', push_wa: 'מנוי Push · וואטסאפ',
     badge_home: 'מספר על הסמל', badge_browser: 'מספר על הסמל · דפדפן', badge_wa: 'מספר על הסמל · וואטסאפ',
-    notif_click: 'לחיצה על התראה', sw: 'Service worker'
+    notif_click: 'לחיצה על התראה', sw: 'Service worker', font: 'גופן האפליקציה'
   };
   function envRows() {
     var dev = isIOS ? ('אייפון · iOS ' + (iosVer || '?')) : isAndroid ? ('אנדרואיד ' + (androidVer || '?')) : 'מחשב / אחר';
@@ -508,7 +509,16 @@
   renderNotif();
   renderResults();
   if (/[?&]from=notif/.test(location.search)) setRes('notif_click', 'האפליקציה נפתחה מהתראה ' + hm());
-  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('800 40px Heebo'), document.fonts.load('500 40px Heebo'), document.fonts.load('700 40px Heebo'), document.fonts.load('900 40px Heebo')]) : Promise.resolve();
-  Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 2500); })]).then(drawShot, drawShot);
+  // Wait for the page's own font files (Hebrew letters and narrow digits) before drawing the picture.
+  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([
+    document.fonts.load("700 40px 'IBM Plex Sans Hebrew'", 'משמרות'), document.fonts.load("600 40px 'IBM Plex Sans Hebrew'", 'עובד'),
+    document.fonts.load("500 40px 'IBM Plex Sans Hebrew'", 'בוקר'), document.fonts.load("600 40px 'IBM Plex Sans Condensed'", '0123456789:'),
+    document.fonts.load("500 40px 'IBM Plex Sans Condensed'", '0123456789.')
+  ]) : Promise.resolve();
+  function fontCheck() {
+    var ok = !!(document.fonts && document.fonts.check && document.fonts.check("600 16px 'IBM Plex Sans Hebrew'", 'משמרות') && document.fonts.check("600 16px 'IBM Plex Sans Condensed'", '06:00'));
+    setRes('font', ok ? 'נטען (IBM Plex)' : 'לא נטען, מוצג גופן הטלפון');
+  }
+  Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { fontCheck(); drawShot(); }, function () { fontCheck(); drawShot(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { renderNotif(); renderResults(); } });
 })();

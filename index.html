@@ -6,8 +6,8 @@
 <title>משמרות · בדיקת טלפון</title>
 <meta name="description" content="דף בדיקה לטלפון: כניסה, מסך הבית, שיתוף והתראות">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F1F0EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECEEF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="משמרות">
@@ -18,10 +18,9 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="icon" href="icons/icon-192.png?v=4" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preload" href="fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main class="wrap">
@@ -52,7 +51,7 @@
     <div class="id-box" id="idBox">
       <span class="muted">זהות הבדיקה בטלפון הזה</span>
       <strong class="id" id="idValue">אין עדיין</strong>
-      <span id="idBorn"></span>
+      <span id="idBorn" class="n"></span>
     </div>
     <ul class="checks" id="idChecks"></ul>
     <button type="button" class="btn primary big" id="enterBtn">כניסה לסידור</button>
@@ -77,7 +76,7 @@
   <section class="card" id="share">
     <h2><span class="num">4</span> שיתוף לוואטסאפ</h2>
     <p class="muted">זו תמונת סידור לדוגמה, באותו מבנה כמו באפליקציה: שמות בצד, ימים למעלה. שולחים אותה לעצמכם או לקבוצת בדיקה, לא לקבוצה של הצוות.</p>
-    <canvas id="shot" width="1080" height="1350" aria-label="תמונת סידור לדוגמה" role="img"></canvas>
+    <canvas id="shot" width="1080" height="1350" aria-label="תמונת סידור לדוגמה: שישה עובדים בלי שמות, שבעה ימים, משמרת אחת לכל היותר ביום" role="img"></canvas>
     <div class="stack">
       <button type="button" class="btn wa" id="shareBoth">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"></path></svg>
@@ -159,6 +158,6 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
